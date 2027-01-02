@@ -20,8 +20,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/WebPlatformForEmbedded/libwpe.git
-        tag: '1.16.2'
-        commit: f9ec67dddde98a89bd0368f6c22e2eec079f36bb
+        tag: '1.16.3'
+        commit: e0814ca7d4f87594a46732ebd309494872d2520e
         x-checker-data:
           type: git
           tag-pattern: '^(\d+\.\d*[02468]\.\d+)$'
@@ -31,8 +31,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/Igalia/WPEBackend-fdo.git
-        tag: '1.14.3'
-        commit: 04ccf2ef1753e72345770fb0a60bf38c5a100de8
+        tag: '1.16.1'
+        commit: fc6f3d428962b34e1937aaa6bf66bcba92243da0
         x-checker-data:
           type: git
           tag-pattern: '^(\d+\.\d*[02468]\.\d+)$'
@@ -48,7 +48,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/fanf2/unifdef.git
-        commit: 08d12cd3059fe072929ea001ad9833f5487fd355
+        tag: unifdef-2.12
+        commit: 99d17074b9ba66cc9da2ce60fb29c6b1beb0370a
         x-checker-data:
           type: git
           tag-pattern: '^unifdef-([\d.]+)$'
@@ -94,7 +95,8 @@ modules:
     build-commands:
       - install -Dm644 bundle/share/applications/${FLATPAK_ID}.desktop -t /app/share/applications/
       - install -Dm644 bundle/share/metainfo/${FLATPAK_ID}.metainfo.xml -t /app/share/metainfo/
-      - install -Dm644 bundle/share/icons/hicolor/512x512/apps/${FLATPAK_ID}.png -t /app/share/icons/hicolor/512x512/apps/
+      - install -Dm644 bundle/share/icons/hicolor/512x512/apps/${FLATPAK_ID}.png -t
+        /app/share/icons/hicolor/512x512/apps/
       - mkdir -p /app/smartrss /app/bin
       - cp -r bundle/* /app/smartrss/
       - chmod +x /app/smartrss/smartrss
